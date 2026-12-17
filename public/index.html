@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>千人万书</title>
+    <meta
+      name="description"
+      content="千人万书前端目录浏览原型：书格墙、书单主人、书籍交汇与标签搜索。"
+    />
+    <link rel="stylesheet" href="/styles.css?v=highland-line" />
+    <link rel="stylesheet" href="/participation.css" />
+    <link rel="stylesheet" href="/highland.css?v=textless-windows-1" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="mini-header" aria-label="千人万书">
+        <button class="icon-button" type="button" id="refreshButton" aria-label="刷新">↻</button>
+        <a class="brand" href="#/" aria-label="回到千人万书首页">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>千人万书</span>
+        </a>
+        <span class="header-spacer" aria-hidden="true"></span>
+      </header>
+
+      <main id="app" class="view" tabindex="-1">
+        <section class="loading-state" aria-live="polite">
+          <span class="loading-line"></span>
+          <p>正在翻开书格...</p>
+        </section>
+      </main>
+
+      <nav class="tabbar" aria-label="主要入口">
+        <a href="#/" data-nav="home"><span>入口</span></a>
+        <a href="#/room" data-nav="room"><span>书格</span></a>
+        <a href="#/ripple" data-nav="ripple"><span>共读</span></a>
+        <a href="#/submit" data-nav="submit"><span>我的</span></a>
+      </nav>
+    </div>
+
+    <template id="toastTemplate">
+      <div class="toast" role="status"></div>
+    </template>
+
+    <script src="/js/catalog.js" defer></script>
+    <script src="/js/participation.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,149 @@
+<view class="gallery-page" style="padding-top: {{safeTop}}px;">
+  <view class="gallery-head">
+    <view class="mini-toy-line">
+      <view class="gallery-kicker">连接书格</view>
+      <view class="mini-toy-pill" bindtap="shuffleReaders">摇一组</view>
+    </view>
+    <view class="gallery-title">从一本书，靠近一个人。</view>
+    <view class="gallery-count">{{countText}}</view>
+  </view>
+
+  <view class="gallery-guide">
+    <view class="gallery-search">
+      <text>⌕</text>
+      <input placeholder="找一本书、一个人、一个兴趣" value="{{q}}" bindinput="onSearchInput" />
+    </view>
+
+    <scroll-view class="gallery-tags" scroll-x enhanced show-scrollbar="{{false}}">
+      <view
+        wx:for="{{categoryTabs}}"
+        wx:key="key"
+        class="gallery-tag {{item.active ? 'active' : ''}}"
+        data-key="{{item.key}}"
+        bindtap="onCategoryTap"
+      >
+        {{item.label}}
+      </view>
+    </scroll-view>
+  </view>
+
+  <view class="gallery-section-label">
+    <text>{{sectionTitle}}</text>
+    <text>{{sectionCount}}</text>
+  </view>
+
+  <view class="gallery-field">
+    <view class="gallery-field-rings">
+      <view></view>
+      <view></view>
+      <view></view>
+    </view>
+    <view
+      wx:for="{{stageReaders}}"
+      wx:for-item="reader"
+      wx:key="id"
+      class="gallery-node {{reader.fieldClass}} {{selectedReaderId == reader.id ? 'active' : ''}}"
+      data-id="{{reader.id}}"
+      bindtap="selectReader"
+    >
+      <view class="gallery-node-mark">
+        <view></view>
+        <view></view>
+        <view></view>
+      </view>
+      <text>{{reader.name}}</text>
+    </view>
+  </view>
+
+  <view class="gallery-window-tabs">
+    <view class="{{windowIndex == 0 ? 'active' : ''}}" data-index="0" bindtap="switchWindow">人</view>
+    <view class="{{windowIndex == 1 ? 'active' : ''}}" data-index="1" bindtap="switchWindow">书</view>
+    <view class="{{windowIndex == 2 ? 'active' : ''}}" data-index="2" bindtap="switchWindow">兴趣</view>
+  </view>
+
+  <swiper class="gallery-swiper" current="{{windowIndex}}" bindchange="onWindowChange" duration="260">
+    <swiper-item>
+      <view class="gallery-list" wx:if="{{filteredReaders.length}}">
+        <view
+          wx:for="{{filteredReaders}}"
+          wx:for-item="reader"
+          wx:key="id"
+          class="gallery-reader"
+          style="animation-delay: {{reader.delay}}ms;"
+        >
+          <view class="gallery-reader-main" data-id="{{reader.id}}" bindtap="selectReader">
+            <text>{{reader.order}}</text>
+            <view>
+              <view class="gallery-reader-name">{{reader.name}}</view>
+              <view class="gallery-reader-tags">{{reader.tagText}}</view>
+              <view class="gallery-reader-link">与 {{reader.connectionCount}} 人有共同书</view>
+            </view>
+            <view class="gallery-reader-count">{{reader.bookCount}}</view>
+          </view>
+
+          <view class="gallery-spines">
+            <view
+              wx:for="{{reader.displayBooks}}"
+              wx:for-item="book"
+              wx:key="id"
+              class="gallery-spine {{book.tone}}"
+              style="height: {{book.spineHeight}}rpx;"
+              data-id="{{book.id}}"
+              catchtap="openBook"
+            ></view>
+          </view>
+        </view>
+      </view>
+      <view wx:else class="gallery-empty">没有匹配的书格。</view>
+    </swiper-item>
+
+    <swiper-item>
+      <view class="gallery-book-window">
+        <view
+          wx:for="{{sharedBooks}}"
+          wx:for-item="book"
+          wx:key="id"
+          class="gallery-book-node {{book.tone}}"
+          data-id="{{book.id}}"
+          bindtap="openBook"
+        >
+          <text>{{book.title}}</text>
+          <text>{{book.count}}</text>
+        </view>
+      </view>
+    </swiper-item>
+
+    <swiper-item>
+      <view class="gallery-interest-window">
+        <view
+          wx:for="{{categoryTabs}}"
+          wx:key="key"
+          class="gallery-interest-node {{item.active ? 'active' : ''}}"
+          data-key="{{item.key}}"
+          bindtap="onCategoryTap"
+        >
+          {{item.label}}
+        </view>
+      </view>
+    </swiper-item>
+  </swiper>
+
+  <view class="gallery-drawer" wx:if="{{selectedReader}}">
+    <view class="gallery-drawer-close" bindtap="closeDrawer">关闭</view>
+    <view class="gallery-drawer-ripple"></view>
+    <view class="gallery-drawer-spines">
+      <view
+        wx:for="{{selectedReader.displayBooks}}"
+        wx:for-item="book"
+        wx:key="id"
+        class="gallery-spine {{book.tone}}"
+        style="height: {{book.spineHeight}}rpx;"
+      ></view>
+    </view>
+    <view class="gallery-drawer-label" data-id="{{selectedReader.id}}" bindtap="openReader">
+      <text>{{selectedReader.name}}</text>
+      <text>{{selectedReader.tagText}}</text>
+      <text>{{selectedReader.connectionCount}}</text>
+    </view>
+  </view>
+</view>

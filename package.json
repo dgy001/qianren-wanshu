@@ -1,0 +1,13 @@
+{
+  "name": "qianren-wanshu-backend",
+  "version": "0.1.0",
+  "private": true,
+  "description": "No-dependency Node.js backend prototype for 千人万书.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
