@@ -1,0 +1,50 @@
+<view class="gate-page" style="padding-top: {{safeTop}}px;">
+  <view class="gate-mini-top">
+    <text>暖书房</text>
+    <text>良渚暖村</text>
+  </view>
+
+  <view class="gate-mini-scene">
+    <view class="gate-mini-exhibit-status">
+      <text>连接场</text>
+      <text>Shared Reading</text>
+    </view>
+    <view class="gate-mini-wall {{doorOpen ? 'open' : ''}}" bindtap="toggleDoor">
+      <view class="gate-mini-tap">轻点</view>
+      <view class="gate-mini-wall-light"></view>
+      <view class="gate-mini-wall-spine s1"></view>
+      <view class="gate-mini-wall-spine s2"></view>
+      <view class="gate-mini-wall-spine s3"></view>
+      <view class="gate-mini-wall-spine s4"></view>
+      <view class="gate-mini-wall-spine s5"></view>
+      <view class="gate-mini-wall-spine s6"></view>
+      <view class="gate-mini-wall-spine s7"></view>
+      <view class="gate-mini-wall-spine s8"></view>
+      <view class="gate-mini-wall-spine s9"></view>
+      <view class="gate-mini-wall-spine s10"></view>
+      <view class="gate-mini-wall-ripple"></view>
+    </view>
+    <view class="gate-mini-kicker">暖书房</view>
+    <view class="gate-mini-title">千人万书</view>
+    <view class="gate-mini-count">{{readerCount}} 位读者 · {{bookCount}} 本书 · 从共同读过的一本开始</view>
+    <view class="gate-mini-main-entry" bindtap="openGallery">开始连接</view>
+  </view>
+
+  <view class="gate-mini-actions">
+    <view class="primary" bindtap="openGallery">
+      <text>找人</text>
+      <text class="gate-mini-action-sub">按书单</text>
+      <text class="arrow"></text>
+    </view>
+    <view bindtap="openRipple">
+      <text>看共读</text>
+      <text class="gate-mini-action-sub">同一本书</text>
+      <text class="arrow"></text>
+    </view>
+    <view bindtap="openSubmit">
+      <text>送书单</text>
+      <text class="gate-mini-action-sub">加入连接</text>
+      <text class="arrow"></text>
+    </view>
+  </view>
+</view>

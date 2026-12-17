@@ -1,0 +1,31 @@
+<view class="page">
+  <view wx:if="{{book}}" class="hero-card">
+    <view class="eyebrow">{{book.author}}</view>
+    <view class="title">{{book.title}}</view>
+    <view class="subtitle">同一本书在不同书格里留下了不同的入口。</view>
+    <view class="stats">
+      <view class="stat">
+        <text class="stat-value">{{book.readerCount || 0}}</text>
+        <text class="stat-label">推荐者</text>
+      </view>
+      <view class="stat">
+        <text class="stat-value">{{book.tags.length || 0}}</text>
+        <text class="stat-label">标签</text>
+      </view>
+      <view class="stat">
+        <text class="stat-value">{{book.notes.length || 0}}</text>
+        <text class="stat-label">推荐语</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="section-head">
+    <view class="section-title">被谁推荐</view>
+    <view class="section-count">{{book.readers.length || 0}} 位</view>
+  </view>
+
+  <view wx:for="{{book.readers}}" wx:key="id" class="card" data-id="{{item.id}}" bindtap="openReader">
+    <view class="reader-name">{{item.name}}</view>
+    <view class="quote">{{item.note}}</view>
+  </view>
+</view>

@@ -1,0 +1,43 @@
+{
+  "pages": [
+    "pages/shelves/index",
+    "pages/gallery/index",
+    "pages/ripple/index",
+    "pages/match/index",
+    "pages/submit/index",
+    "pages/reader/index",
+    "pages/book/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "千人万书",
+    "navigationBarBackgroundColor": "#F7F1E4",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#F7F1E4",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#777772",
+    "selectedColor": "#2C261D",
+    "backgroundColor": "#FFFAF0",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/shelves/index",
+        "text": "入口"
+      },
+      {
+        "pagePath": "pages/gallery/index",
+        "text": "书格"
+      },
+      {
+        "pagePath": "pages/ripple/index",
+        "text": "共读"
+      },
+      {
+        "pagePath": "pages/submit/index",
+        "text": "我的"
+      }
+    ]
+  },
+  "style": "v2"
+}

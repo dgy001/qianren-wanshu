@@ -1,0 +1,54 @@
+<view class="page">
+  <view class="hero-card">
+    <view class="eyebrow">寻找同书之人</view>
+    <view class="title">阅读缘分</view>
+    <view class="subtitle">输入 3 到 10 本你读过或喜欢的书，看看它们会把你带向谁。</view>
+  </view>
+
+  <view class="section-head">
+    <view class="section-title">我的入口书</view>
+    <view class="section-count">{{books.length}} 本</view>
+  </view>
+
+  <view wx:for="{{books}}" wx:key="index" class="field">
+    <input class="input" placeholder="输入一本书" value="{{item}}" data-index="{{index}}" bindinput="onBookInput" />
+  </view>
+
+  <view class="button-row">
+    <view class="button-ghost" bindtap="addBook">加一本</view>
+    <view class="button-ghost" bindtap="removeBook">少一本</view>
+  </view>
+  <view class="button-row">
+    <view class="button" bindtap="submit">寻找阅读缘分</view>
+  </view>
+
+  <view wx:if="{{sameReaders.length}}" class="section-head">
+    <view class="section-title">同书之人</view>
+    <view class="section-count">{{sameReaders.length}} 位</view>
+  </view>
+  <view wx:for="{{sameReaders}}" wx:key="id" class="card" data-id="{{item.id}}" bindtap="openReader">
+    <view class="reader-name">{{item.name}}</view>
+    <view class="muted">{{item.meta}}</view>
+    <view class="quote">{{item.text}}</view>
+  </view>
+
+  <view wx:if="{{nearby.length}}" class="section-head">
+    <view class="section-title">邻近书格</view>
+    <view class="section-count">{{nearby.length}} 份</view>
+  </view>
+  <view wx:for="{{nearby}}" wx:key="id" class="card" data-id="{{item.id}}" bindtap="openReader">
+    <view class="reader-name">{{item.name}}</view>
+    <view class="muted">{{item.meta}}</view>
+    <view class="quote">{{item.text}}</view>
+  </view>
+
+  <view wx:if="{{windowBooks.length}}" class="section-head">
+    <view class="section-title">开窗书单</view>
+    <view class="section-count">{{windowBooks.length}} 本</view>
+  </view>
+  <view wx:for="{{windowBooks}}" wx:key="id" class="book-row" data-id="{{item.id}}" bindtap="openBook">
+    <view class="book-row-title">{{item.title}}</view>
+    <view class="muted">{{item.author}} · 来自 {{item.source}}</view>
+    <view class="quote">{{item.note}}</view>
+  </view>
+</view>

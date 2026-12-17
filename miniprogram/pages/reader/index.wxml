@@ -1,0 +1,33 @@
+<view class="page">
+  <view wx:if="{{reader}}" class="hero-card">
+    <view class="eyebrow">{{reader.location}}</view>
+    <view class="title">{{reader.name}}</view>
+    <view class="tag-row">
+      <text wx:for="{{reader.tags}}" wx:key="*this" wx:for-item="tag" class="tag">{{tag}}</text>
+    </view>
+    <view class="subtitle">{{reader.bio}}</view>
+    <view class="button-row">
+      <view class="button" bindtap="sendBookmark">递书签</view>
+    </view>
+  </view>
+
+  <view class="section-head">
+    <view class="section-title">十本书</view>
+    <view class="section-count">{{reader.books.length || 0}} 本</view>
+  </view>
+
+  <view wx:for="{{reader.books}}" wx:key="id" class="book-row" data-id="{{item.id}}" bindtap="openBook">
+    <view class="book-row-title">{{index + 1}}. {{item.title}}</view>
+    <view class="muted">{{item.author}}</view>
+    <view class="quote">{{item.note}}</view>
+  </view>
+
+  <view wx:if="{{related.length}}" class="section-head">
+    <view class="section-title">共同书纽带</view>
+    <view class="section-count">{{related.length}} 人</view>
+  </view>
+  <view wx:for="{{related}}" wx:key="id" class="card" data-id="{{item.id}}" bindtap="openReader">
+    <view class="reader-name">{{item.name}}</view>
+    <view class="muted">共同读过 {{item.commonCount}} 本</view>
+  </view>
+</view>

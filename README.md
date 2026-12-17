@@ -23,4 +23,4 @@ Algorithmic feeds optimize for clicks, not taste. **Qianren Wanshu (千人万书
 node server.js
 ```
 
-*(Note: A sibling WeChat Mini-Program client folder had iCloud-offloaded placeholders during staging; the complete Node.js web prototype in this repo runs end-to-end out of the box.)*
+Includes both the complete Node.js web prototype (`server.js`, `public/`) and the WeChat Mini-Program client (`miniprogram/`).

@@ -1,0 +1,12 @@
+{
+  "miniprogramRoot": "miniprogram/",
+  "projectname": "qianren-wanshu",
+  "appid": "touristappid",
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "postcss": true,
+    "minified": false
+  },
+  "compileType": "miniprogram"
+}

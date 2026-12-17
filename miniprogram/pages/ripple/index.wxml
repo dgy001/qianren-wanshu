@@ -1,0 +1,42 @@
+<view class="ripple-mini-page" style="padding-top: {{safeTop}}px;">
+  <view class="ripple-mini-head">
+    <view class="mini-toy-line">
+      <view class="ripple-mini-kicker">共读</view>
+      <view class="mini-toy-pill" bindtap="scatterRipple">撒开</view>
+    </view>
+    <view class="ripple-mini-title">同一本书，会把人轻轻推近。</view>
+  </view>
+
+  <view class="ripple-mini-pond {{burstClass}}">
+    <view class="ripple-mini-center">
+      <text>同书</text>
+      <view>{{sharedCount}}</view>
+    </view>
+    <view
+      wx:for="{{ringBooks}}"
+      wx:key="id"
+      class="ripple-mini-node p{{index}}"
+      style="animation-delay: {{item.delay}}ms;"
+      data-id="{{item.id}}"
+      bindtap="openBook"
+    >
+      <view>{{item.shortTitle}}</view>
+      <text>{{item.readerCount}} 人</text>
+    </view>
+  </view>
+
+  <view class="ripple-mini-list">
+    <view
+      wx:for="{{listBooks}}"
+      wx:key="id"
+      class="ripple-mini-row"
+      data-id="{{item.id}}"
+      bindtap="openBook"
+    >
+      <view>{{item.title}}</view>
+      <text>{{item.readerNames}}</text>
+    </view>
+  </view>
+
+  <view class="ripple-mini-action" bindtap="openMatch">输入我的书</view>
+</view>

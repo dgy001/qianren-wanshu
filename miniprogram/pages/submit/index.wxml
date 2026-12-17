@@ -1,0 +1,41 @@
+<view class="page">
+  <view class="hero-card">
+    <view class="eyebrow">加入千人万书</view>
+    <view class="title">我的书格</view>
+    <view class="subtitle">把影响你的 10 本书放进暖书房。提交后进入待审核，不会直接公开。</view>
+  </view>
+
+  <view class="section-head">
+    <view class="section-title">基本信息</view>
+  </view>
+  <view class="field">
+    <text class="label">书格名</text>
+    <input class="input" placeholder="你的昵称或书格名" value="{{name}}" data-field="name" bindinput="onFieldInput" />
+  </view>
+  <view class="field">
+    <text class="label">坐标</text>
+    <input class="input" placeholder="例如：杭州 良渚" value="{{location}}" data-field="location" bindinput="onFieldInput" />
+  </view>
+  <view class="field">
+    <text class="label">标签</text>
+    <input class="input" placeholder="例如：文学 自然 亲子" value="{{tagsText}}" data-field="tagsText" bindinput="onFieldInput" />
+  </view>
+
+  <view class="section-head">
+    <view class="section-title">10 本书</view>
+    <view class="section-count">{{filledCount}}/10</view>
+  </view>
+  <view wx:for="{{books}}" wx:key="index" class="field">
+    <input class="input" placeholder="书名" value="{{item}}" data-index="{{index}}" bindinput="onBookInput" />
+  </view>
+
+  <view class="field">
+    <text class="label">推荐语</text>
+    <textarea class="textarea" placeholder="写给后来者的一段推荐语" value="{{note}}" data-field="note" bindinput="onFieldInput"></textarea>
+  </view>
+
+  <view class="button-row">
+    <view class="button-ghost" bindtap="saveDraft">保存草稿</view>
+    <view class="button" bindtap="submit">提交审核</view>
+  </view>
+</view>
