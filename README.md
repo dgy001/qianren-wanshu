@@ -1,26 +1,22 @@
-# 📚 Qianren Wanshu (`千人万书`)
+# 千人万书 · Qianren Wanshu
 
-> **A zero-dependency online library organized by *people*, not algorithms—curated bookshelf walls, book intersections, and reading affinity.**
->
-> *“按人收藏的线上书房”：零第三方依赖的 Node.js 全栈原型——书格墙、书单主人、书籍交汇点、阅读缘分与递书签互动。*
+A small social library organized around readers. Explore a shelf, follow a book to another reader, then compare where the two shelves overlap.
 
-Algorithmic feeds optimize for clicks, not taste. **Qianren Wanshu (千人万书)** explores a human-curated alternative: you browse real people's personal bookshelves, discover unexpected **book intersections** between readers, measure reading affinity, and pass digital bookmarks to kindred readers.
+## 用一本书找下一位读者
 
----
+使用 Node.js 18 或更新版本，进入仓库目录后运行
 
-### ✨ Core Loop Implemented
-
-* **Zero External npm Dependencies:** Built purely on Node.js standard modules + vanilla frontend (`server.js`, `public/`).
-* **Bookshelf Walls & Curators:** Browse curated shelves by reader rather than opaque recommendation scores.
-* **Book Intersections & Affinity:** Discover who shares the exact odd combination of books you love.
-* **Bookmark Passing (`递书签`):** Leave lightweight reading notes directly between readers.
-
----
-
-### 🚀 Quick Start
-
-```bash
+```sh
 node server.js
 ```
 
-Includes both the complete Node.js web prototype (`server.js`, `public/`) and the WeChat Mini-Program client (`miniprogram/`).
+打开 [127.0.0.1:3000](http://127.0.0.1:3000/)，选择「开始连接」进入书格，再通过「看共读」找到其他读过同一本书的人。网页原型只依赖 Node.js 内置模块。
+
+## Data and checks
+
+- [Seed catalog](data/seed.json) is the read-only starting point. The first bookmark or submission creates `data/local.json`. Later writes replace only that local file.
+- Move `data/local.json` aside with the server stopped to return to the seed. Keep private contributions outside Git.
+- [Web client](public/) and [WeChat Mini Program](miniprogram/) are separate clients. The browser needs no WeChat setup.
+- Run `node --test tests/*.test.cjs` to check reader and book endpoints, invalid requests and persistence in an isolated temporary directory.
+
+The server is intended for local experiments. Do not expose an unauthenticated prototype to real reader data.

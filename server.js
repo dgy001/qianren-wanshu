@@ -6,7 +6,8 @@ const url = require("url");
 const PORT = Number(process.env.PORT || 3000);
 const HOST = process.env.HOST || "127.0.0.1";
 const ROOT = __dirname;
-const DATA_FILE = path.join(ROOT, "data", "seed.json");
+const SEED_FILE = path.join(ROOT, "data", "seed.json");
+const DATA_FILE = path.join(ROOT, "data", "local.json");
 const PUBLIC_DIR = path.join(ROOT, "public");
 const JSON_LIMIT = 1024 * 1024;
 
@@ -46,11 +47,13 @@ function slugify(value) {
 }
 
 function readData() {
-  return JSON.parse(fs.readFileSync(DATA_FILE, "utf8"));
+  return JSON.parse(fs.readFileSync(fs.existsSync(DATA_FILE) ? DATA_FILE : SEED_FILE, "utf8"));
 }
 
 function writeData(data) {
-  fs.writeFileSync(DATA_FILE, `${JSON.stringify(data, null, 2)}\n`, "utf8");
+  const pending = DATA_FILE + ".tmp";
+  fs.writeFileSync(pending, `${JSON.stringify(data, null, 2)}\n`, "utf8");
+  fs.renameSync(pending, DATA_FILE);
 }
 
 function bookKey(book) {
@@ -439,9 +442,10 @@ async function handleApi(req, res, pathname, query) {
         note: String(body.note || "").trim()
       };
       if (!bookmark.readerId && !bookmark.bookId) return badRequest(res, "readerId or bookId is required");
-      data.bookmarks = data.bookmarks || [];
-      data.bookmarks.push(bookmark);
-      writeData(data);
+      const current = readData();
+      current.bookmarks = current.bookmarks || [];
+      current.bookmarks.push(bookmark);
+      writeData(current);
       return sendJson(res, 201, { data: bookmark });
     } catch (error) {
       return badRequest(res, error.message);
@@ -451,8 +455,9 @@ async function handleApi(req, res, pathname, query) {
   if (req.method === "POST" && pathname === "/api/submissions") {
     try {
       const body = await readBody(req);
-      const result = createSubmission(data, body);
-      writeData(data);
+      const current = readData();
+      const result = createSubmission(current, body);
+      writeData(current);
       return sendJson(res, 201, { data: result });
     } catch (error) {
       return badRequest(res, error.message);
@@ -517,6 +522,9 @@ const server = http.createServer((req, res) => {
   serveStatic(req, res, pathname);
 });
 
-server.listen(PORT, HOST, () => {
-  console.log(`千人万书 backend listening on http://${HOST}:${PORT}`);
-});
+if (require.main === module) {
+  server.listen(PORT, HOST, () => {
+    console.log(`千人万书 backend listening on http://${HOST}:${server.address().port}`);
+  });
+}
+module.exports = server;

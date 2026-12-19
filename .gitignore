@@ -4,3 +4,12 @@ node_modules/
 .env.local
 npm-debug.log*
 coverage/
+
+.env.*
+!.env.example
+!.env.sample
+*.log
+/data/local.json
+/data/local.json.tmp
+/data/backups/
+project.private.config.json
